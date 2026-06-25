@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tailoring Business Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="luxury-font">S</span>mart <span class="luxury-font">T</span>ailor
+            </div>
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#agents">Agents</a>
+                <a href="#orders">Orders</a>
+                <a href="#inventory">Inventory</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="badge">Next-Gen Multi-Agent Workspace</span>
+                    <h1>Empower Your Craft with <span class="gradient-text">Cognitive Tailoring</span></h1>
+                    <p>Manage bookings, analyze fabric inventories, process measurements, and generate bespoke style patterns with specialized AI agents.</p>
+                    <div class="actions">
+                        <button class="btn btn-primary" onclick="sendMessage()">Open Agent Hub</button>
+                        <button class="btn btn-secondary" onclick="window.location.href='../docs/'">Read Docs</button>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <div class="card-header">
+                        <div class="indicator green"></div>
+                        <span>Active Coordinator Agent</span>
+                    </div>
+                    <div class="chat-viewport" id="chat-viewport">
+                        <div class="message system">System: Multi-agent network online. API server status: Ready.</div>
+                        <div class="message assistant">Hello! I am your Tailoring Business Coordinator. How can I assist you with measurement checks, order queues, or custom style planning today?</div>
+                    </div>
+                    <div class="chat-input-box">
+                        <input type="text" id="chat-input" placeholder="Ask the tailoring agents..." onkeypress="handleKeyPress(event)">
+                        <button onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid-features" id="agents">
+                <div class="card">
+                    <h3>Measurement Agent</h3>
+                    <p>Parses voice and text descriptions to extract precise sizing profiles, updating customer history records dynamically.</p>
+                </div>
+                <div class="card">
+                    <h3>Inventory Agent</h3>
+                    <p>Tracks silk, linen, cotton, and buttons. Flags restocking alerts, estimates yardage needs, and links with suppliers.</p>
+                </div>
+                <div class="card">
+                    <h3>Design & Pattern Agent</h3>
+                    <p>Recommends cuts, collar styles, and cuff designs based on customer posture details and local fashion trends.</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 Smart Tailoring Business Assistant. Powered by Gemini and MCP.</p>
+        </footer>
+    </div>
+
+    <script>
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const messageText = input.value.trim();
+            if (!messageText) return;
+
+            const chatViewport = document.getElementById('chat-viewport');
+            
+            // Append User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user';
+            userDiv.textContent = messageText;
+            chatViewport.appendChild(userDiv);
+            
+            input.value = '';
+            chatViewport.scrollTop = chatViewport.scrollHeight;
+
+            // Mock backend call response
+            setTimeout(() => {
+                const assistantDiv = document.createElement('div');
+                assistantDiv.className = 'message assistant';
+                assistantDiv.textContent = `[Processing Request] I am routing '${messageText}' through the multi-agent queue. Once backend hooks are active, agents will write DB adjustments here.`;
+                chatViewport.appendChild(assistantDiv);
+                chatViewport.scrollTop = chatViewport.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
