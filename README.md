@@ -1,141 +1,278 @@
-# Smart Tailoring Business Assistant
+# ✂️ Smart Tailoring Business Assistant
 
-An advanced, multi-agent AI system designed to streamline operations, manage customer measurement profiling, track fabric inventory, and automate styling recommendations for modern tailoring businesses.
+An advanced, multi-agent AI system designed to streamline operations, manage customer measurement profiling, calculate stitching costs, generate invoices, track financials, and provide AI-powered tailoring & design recommendations.
 
 ---
 
 ## 📌 Problem Statement
 
-Traditional bespoke tailoring businesses grapple with high operational overhead and scheduling inefficiencies. Tailors manually log complex physical measurements, track multi-fabric inventories across multiple registers, draft pattern designs, and manage booking pipelines. A single communication breakdown or misrecorded value can result in ruined material and unsatisfied customers. 
+Traditional bespoke tailoring businesses grapple with high operational overhead and scheduling inefficiencies. Tailors manually log complex physical measurements, track multi-fabric requirements across various registers, draft pattern designs, and manage delivery timelines. A single communication breakdown or misrecorded value can result in ruined material and unsatisfied customers. 
 
-**Smart Tailoring Business Assistant** solves these inefficiencies by deploying specialized AI agents configured with Model Context Protocol (MCP) servers. The system automates measurement extraction, tracks inventory states, coordinates fabric requirements, and handles customer appointments through standard natural language interfaces.
+**Smart Tailoring Business Assistant** solves these inefficiencies by deploying a network of specialized AI agents. The system automates measurement extraction, tracks order states, coordinates financial analytics, manages delivery reminders, and handles design queries through standard natural language interfaces and an interactive dashboard.
 
 ---
 
 ## 🚀 Key Features
 
-* **Orchestration Agent (Coordinator)**: Analyzes incoming customer calls, chat messages, or store queries, delegating work to specialized sub-agents.
-* **Measurement Profiling (Measurement Agent)**: Parses raw speech-to-text transcripts or customer comments using standard parser algorithms to extract precise sizing information.
-* **Smart Inventory Monitoring (Inventory Agent)**: Performs live checks on fabric rolls (silk, cotton, wool), buttons, and lining material, flagging replenishment tasks.
-* **Style & Fit Recommender (Design Agent)**: Suggests complementary designs (collars, cuffs, matching linings) based on user selections and fashion trends.
-* **Model Context Protocol (MCP) Server**: Provides standardized tool-calling interfaces, enabling external LLM systems to read shop statistics and verify order queues.
-* **Interactive Dashboard**: Visual dashboard built using custom responsive CSS and glassmorphism styling for storefront monitoring.
+* **Orchestration Agent (Coordinator)**: Analyzes incoming store queries, chat messages, or natural language requests, using Google Gemini to classify intent and route requests to specialized sub-agents.
+* **Order Management (Order Agent)**: Full CRUD operations for order records with automated serial order ID generation (e.g., `ORD-001`) and status tracking (`Pending`, `In Progress`, `Completed`, `Cancelled`).
+* **Measurement Profiling (Measurement Agent)**: Stores and retrieves detailed customer body measurements (bust, waist, hip, shoulder width, sleeve length, neck size) with automated validation and fit notes.
+* **Measurement Parser Skill**: RegEx-based parser extracting numerical dimensions and units case-insensitively from free-text descriptions (supporting connectors like "of", "is", and colons).
+* **Cost Estimation & Invoicing (Cost Agent)**: Formula-driven calculator estimating fees based on garment type, fabric type, embroidery level, and customization tier. Generates and persists printable invoices (e.g., `INV-001`).
+* **Financial & Expense Tracking (Profit Agent)**: Log expenses under standard categories, calculate total income from completed orders, track net profit/loss, and generate monthly financial reports.
+* **Delivery Alerts (Reminder Agent)**: Auto-generates delivery notifications for active orders nearing their target date (within 3 days) or overdue. Supports manual status updates and manual reminders.
+* **AI Fashion Consultant (Design Agent)**: Powered by Google Gemini (`gemini-1.5-flash`), providing personalized, context-aware design suggestions, blouse styles, fabrics, color combinations, and outfit combinations.
+* **Model Context Protocol (MCP) Server**: FastMCP server exposing core agent capabilities as standardized tool-calling endpoints for external AI models.
+* **Multi-Page Web Dashboard**: Streamlit interface containing custom metrics, interactive forms, financial breakdown charts, and secure role-based access control.
 
 ---
 
-## 📁 Folder Structure
+## 🔒 Security & Authentication
 
-The project maintains a modular, decoupled architecture:
+The application features a secure `AuthenticationManager` using **bcrypt** password hashing to manage user login sessions and permission control. Two roles are pre-seeded in the database:
+1. **Admin**: Access to all modules, including the restricted **Financial & Profit Analytics** page.
+2. **Staff**: Access to order management, customer profiles, cost calculation, design recommendations, and delivery reminders.
 
-```text
-smart-tailoring-business-assistant/
-├── .env.example             # Example environment variables configuration
-├── .gitignore               # Standard Python gitignore rules
-├── README.md                # General project guide and documentation
-├── requirements.txt         # Project dependencies list
-├── main.py                  # CLI and FastAPI Web Server entry point
-│
-├── agents/                  # Multi-agent coordination and LLM pipelines
-│   ├── __init__.py          # Package initialization
-│   └── coordinator.py       # Coordinator agent routing logic
-│
-├── skills/                  # Core algorithms, utility helpers, and agent tools
-│   ├── __init__.py          # Package initialization
-│   └── measurement_parser.py# Extractor for physical measurement values
-│
-├── mcp_server/              # Model Context Protocol (MCP) server hooks
-│   ├── __init__.py          # Package initialization
-│   └── server.py            # FastMCP tooling wrapper
-│
-├── frontend/                # Custom Web Dashboard UI
-│   ├── index.html           # Main user interface template
-│   └── style.css            # Custom CSS style system (Dark/Gold glassmorphism)
-│
-├── data/                    # SQLite database databases and storage resources
-│   └── .gitkeep             # Directory placeholder
-│
-├── docs/                    # Technical plans and architectural schemas
-│   └── architecture.md      # Structural diagram and workflows
-│
-├── tests/                   # Automation unit testing suite
-│   ├── __init__.py          # Package initialization
-│   └── test_basic.py        # Verification assertions
-│
-└── assets/                  # Images, design assets, and marketing materials
-    └── .gitkeep             # Directory placeholder
+---
+
+## 🏛️ System Architecture
+
+The following diagram illustrates the relationship between the dashboard, backend, multi-agent network, skills, and the JSON persistence layer:
+
+```mermaid
+graph TD
+    User([Shop Owner / Staff]) <--> Streamlit[Streamlit Web App]
+    Streamlit <--> Auth[Authentication Manager]
+    Streamlit <--> Agents[Core Agents]
+    
+    subgraph Core Agents & Skills
+        Agents --> OrderAgent[Order Agent]
+        Agents --> MeasurementAgent[Measurement Agent]
+        Agents --> CostAgent[Cost Agent]
+        Agents --> ReminderAgent[Reminder Agent]
+        Agents --> ProfitAgent[Profit Agent]
+        Agents --> DesignAgent[Design Agent]
+        
+        MeasurementAgent --> Parser[Measurement Parser Skill]
+    end
+    
+    subgraph Data Layer
+        OrderAgent --> OrdersDB[(orders.json)]
+        MeasurementAgent --> MeasurementsDB[(measurements.json)]
+        CostAgent --> InvoicesDB[(invoices.json)]
+        ReminderAgent --> RemindersDB[(reminders.json)]
+        ProfitAgent --> ExpensesDB[(expenses.json)]
+        ProfitAgent --> ProfitsDB[(profits.json)]
+        Auth --> UsersDB[(users.json)]
+    end
+    
+    subgraph External & CLI Interfaces
+        CLI[Interactive CLI] <--> Coordinator[Coordinator Agent]
+        API[FastAPI REST API] <--> Coordinator
+        Coordinator <--> Agents
+        Coordinator <--> Gemini[Google Gemini AI]
+        DesignAgent <--> Gemini
+        
+        MCP[MCP Server] <--> Agents
+    end
 ```
 
 ---
 
-## 🛠️ Installation & Setup Steps
+## 🤖 Agent Routing Workflow
 
-Follow these steps to launch the application locally:
+Natural language inputs processed in CLI or API mode are routed using the Google Gemini classifier inside the `CoordinatorAgent`:
+
+```mermaid
+sequenceDiagram
+    participant User as User / Client
+    participant Coord as Coordinator Agent
+    participant Gemini as Google Gemini AI
+    participant SubAgent as Target Sub-Agent
+
+    User ->> Coord: Sends Natural Language Query
+    Coord ->> Gemini: Classify Intent (Query)
+    Note over Gemini: Analyzes query and maps to<br/>one of the supported agents
+    Gemini -->> Coord: Returns Agent Name (e.g., MeasurementAgent)
+    alt Intent is Supported
+        Coord ->> SubAgent: Routes Request (Query)
+        SubAgent -->> Coord: Returns Structured Data/Response
+        Coord -->> User: Returns success status and response payload
+    else Intent is Unknown
+        Coord -->> User: Returns unknown_intent status
+    end
+```
+
+---
+
+## 📷 UI Mockup
+
+To visualize the application dashboard layout, refer to the high-fidelity UI design artifact created for the project:
+
+![SaaS Dashboard Mockup](file:///C:/Users/DELL/.gemini/antigravity/brain/9ec5d214-4136-47d9-8898-91a981af834a/dashboard_mockup_1782447043071.png)
+
+---
+
+## 📁 Directory Structure
+
+```text
+smart-tailoring-business-assistant/
+├── .env                     # Local environment settings (GEMINI_API_KEY, host, port)
+├── .env.example             # Example environment variable template
+├── .gitignore               # Standard git exclusions (databases, credentials, caches)
+├── README.md                # Project details, setup guides, and architecture (this file)
+├── requirements.txt         # Project package requirements list
+├── main.py                  # CLI, REST API, MCP, and Streamlit startup hub
+│
+├── agents/                  # Cognitive loops, database agents, and AI routing
+│   ├── __init__.py          # Module exports
+│   ├── coordinator.py       # Legacy coordinator placeholder
+│   ├── coordinator_agent.py # Intent-classifier routing using Gemini
+│   ├── cost_agent.py        # Pricing formulas, invoice generation & lookup
+│   ├── design_agent.py      # Fashion design recommendations powered by Gemini
+│   ├── measurement_agent.py # Customer sizing profiles CRUD
+│   ├── order_agent.py       # Sizing orders CRUD
+│   ├── profit_agent.py      # Expenses recorder & financial report calculator
+│   └── reminder_agent.py    # Overdue order tracker & scheduler alerts
+│
+├── skills/                  # Procedural logic and utility skills
+│   ├── __init__.py          # Module exports
+│   └── measurement_parser.py# RegEx-based physical dimension parser
+│
+├── mcp_server/              # Model Context Protocol support
+│   ├── __init__.py          # Module exports
+│   └── server.py            # FastMCP server wrapping agent tools
+│
+├── frontend/                # Streamlit Web App and Styling
+│   ├── app.py               # Main login portal & global navigation layout
+│   ├── auth.py              # AuthenticationManager with bcrypt
+│   ├── index.html           # Legacy static layout
+│   ├── style.css            # Legacy stylesheet
+│   └── pages/               # Multi-page dashboard modules
+│       ├── dashboard.py     # KPIs metric dashboard
+│       ├── design_recommendations.py # AI fashion recommender interface
+│       ├── invoices.py      # stitching calculator and bill logs
+│       ├── measurements.py  # Sizing profiles logging & lookup
+│       ├── orders.py        # Orders tracker CRUD
+│       ├── profit_analytics.py # Financial logger & monthly profit reporter (Admin-only)
+│       └── reminders.py     # Overdue and upcoming delivery alerts
+│
+├── data/                    # Local JSON persistence databases
+│   ├── expenses.json        # Expense tracker log
+│   ├── orders.json          # Tailoring order details DB
+│   └── profits.json         # Past generated monthly reports
+│
+├── docs/                    # Architectural documents
+│   └── architecture.md      # Topology details
+│
+└── tests/                   # Automated pytest suite
+    ├── __init__.py          # Test configuration
+    ├── test_auth.py         # AuthenticationManager tests
+    ├── test_basic.py        # Parser tests
+    ├── test_coordinator_agent.py # Intent classification mocks
+    ├── test_cost_agent.py   # Pricing calculations
+    ├── test_design_agent.py # AI fashion recommendation mocks
+    ├── test_frontend.py     # Auth session seeding checks
+    ├── test_integration.py  # End-to-end multi-agent workflow tests
+    ├── test_mcp_server.py   # FastMCP server tool unit tests
+    ├── test_measurement_agent.py # Measurements CRUD
+    ├── test_order_agent.py       # Orders CRUD
+    ├── test_profit_agent.py      # Expense & report calculations
+    └── test_reminder_agent.py    # Alert timing tests
+```
+
+---
+
+## 🛠️ Installation & Setup
 
 ### 1. Prerequisites
 Ensure you have **Python 3.10+** installed on your system.
 
-### 2. Clone and Setup Environment
-Navigate to your workspace directory and verify configuration templates:
+### 2. Set Up Virtual Environment
+Create and activate an isolated development environment:
 ```bash
-# Verify the files are in place
-ls -la
-```
-
-### 3. Create a Virtual Environment
-Initialize a clean environment to avoid package version collisions:
-```bash
-# On Windows (PowerShell/CMD):
+# Windows (PowerShell/CMD):
 python -m venv .venv
 .venv\Scripts\activate
 
-# On Linux/macOS:
+# Linux/macOS:
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 4. Install Dependencies
-Install all core libraries, agents, and tooling dependencies:
+### 3. Install Dependencies
 ```bash
-pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 5. Setup Local Settings
-Copy the environment template and insert your API keys:
+### 4. Configure Environment Variables
+Copy `.env.example` to `.env` and fill in your Gemini API key:
 ```bash
+# Windows (CMD):
+copy .env.example .env
+
+# Windows (PowerShell) / Linux / macOS:
 cp .env.example .env
 ```
-Open the `.env` file and configure `GEMINI_API_KEY`, `OPENAI_API_KEY`, etc.
-
-### 6. Verify with Test Suite
-Ensure the parser and agent scaffolding is functional:
-```bash
-pytest tests/
+Ensure `.env` contains:
+```env
+GEMINI_API_KEY=your_actual_gemini_api_key
+HOST=0.0.0.0
+PORT=8000
+LOG_LEVEL=INFO
+DEBUG=true
 ```
-
-### 7. Run the Application
-You can run the application in multiple modes via `main.py`:
-
-* **Interactive CLI Session**:
-  ```bash
-  python main.py --mode cli
-  ```
-* **FastAPI Backend REST Server**:
-  ```bash
-  python main.py --mode api
-  ```
-* **Model Context Protocol (MCP) Server**:
-  ```bash
-  python -m mcp_server.server
-  ```
-
-To view the frontend workspace, simply open `frontend/index.html` in your browser.
 
 ---
 
-## 🔮 Future Scope
+## 🚀 Running the Assistant
 
-1. **Voice-to-Measurement Extraction**: Integrate direct audio streaming tools so tailors can dictate measurements hands-free during customer fittings.
-2. **Generative CAD Drafting**: Link the Design Agent with diffusion models to output customized style pattern sketches directly to tailoring plotting machines.
-3. **Advanced Scheduling Optimization**: Embed heuristics to schedule custom fittings based on tailor availability, order urgency, and shop capacity.
-4. **Suppliers Network Integration**: Automatically trigger order requisitions to external textile suppliers when fabric rolls fall below the minimum threshold.
+You can launch the application in various modes using `main.py`:
+
+### A. Streamlit Frontend Dashboard (Recommended)
+This starts the visual multi-page dashboard:
+```bash
+python main.py
+# Or directly:
+streamlit run frontend/app.py
+```
+Open your browser and navigate to `http://localhost:8501`. Log in with:
+* **Admin**: Username `admin` / Password `admin123`
+* **Staff**: Username `staff` / Password `staff123`
+
+### B. Verification Health Check
+Validates imports, environment setups, and skills functionality:
+```bash
+python main.py --mode verify
+```
+
+### C. Interactive CLI Agent
+Start an interactive natural language chat session (requires a valid `GEMINI_API_KEY`):
+```bash
+python main.py --mode cli
+```
+
+### D. FastAPI Backend Server
+Starts a REST API server exposing intent routing:
+```bash
+python main.py --mode api
+```
+Access docs at `http://localhost:8000/docs`.
+
+### E. Model Context Protocol (MCP) Server
+Launches the FastMCP protocol server to connect other agent clients:
+```bash
+python main.py --mode mcp
+# Or:
+python mcp_server/server.py
+```
+
+---
+
+## 🧪 Running Tests
+
+Run the full pytest suite to verify agent logic, databases, cost models, and integration pathways:
+```bash
+pytest
+```
+*Design Agent and Coordinator Agent tests mock the Gemini API and do not consume API quotas.*

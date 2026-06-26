@@ -1,0 +1,24 @@
+[
+  {
+    "customer_name": "Alice Vance",
+    "phone_number": "+1-555-0123",
+    "bust": 36.0,
+    "waist": 28.0,
+    "hip": 38.0,
+    "shoulder": 15.0,
+    "sleeve_length": 23.0,
+    "neck_size": 13.5,
+    "notes": "Prefers standard fit"
+  },
+  {
+    "customer_name": "Bob Smith",
+    "phone_number": "+1-555-4567",
+    "bust": 40.0,
+    "waist": 34.0,
+    "hip": 42.0,
+    "shoulder": 18.0,
+    "sleeve_length": 25.0,
+    "neck_size": 16.0,
+    "notes": "Needs extra length in sleeve"
+  }
+]

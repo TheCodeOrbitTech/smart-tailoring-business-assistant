@@ -1,0 +1,32 @@
+[
+  {
+    "order_id": "ORD-001",
+    "customer_name": "John Doe",
+    "phone_number": "+1-555-0199",
+    "dress_type": "Three-Piece Suit",
+    "order_date": "2026-06-20",
+    "delivery_date": "2026-07-05",
+    "order_status": "In Progress",
+    "estimated_cost": 450.0
+  },
+  {
+    "order_id": "ORD-002",
+    "customer_name": "Jane Smith",
+    "phone_number": "+1-555-0145",
+    "dress_type": "Evening Gown",
+    "order_date": "2026-06-22",
+    "delivery_date": "2026-07-10",
+    "order_status": "Pending",
+    "estimated_cost": 650.0
+  },
+  {
+    "order_id": "ORD-003",
+    "customer_name": "Bob Johnson",
+    "phone_number": "555-0177",
+    "dress_type": "Tuxedo",
+    "order_date": "2026-06-15",
+    "delivery_date": "2026-06-24",
+    "order_status": "Completed",
+    "estimated_cost": 500.0
+  }
+]

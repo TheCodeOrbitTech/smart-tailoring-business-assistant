@@ -1,0 +1,38 @@
+[
+  {
+    "expense_id": "EXP-001",
+    "category": "Fabric",
+    "description": "Wholesale cotton fabric purchase",
+    "amount": 120.00,
+    "expense_date": "2026-06-01",
+    "month": "2026-06",
+    "recorded_at": "2026-06-01"
+  },
+  {
+    "expense_id": "EXP-002",
+    "category": "Utilities",
+    "description": "Workshop electricity bill",
+    "amount": 45.00,
+    "expense_date": "2026-06-05",
+    "month": "2026-06",
+    "recorded_at": "2026-06-05"
+  },
+  {
+    "expense_id": "EXP-003",
+    "category": "Equipment",
+    "description": "Sewing machine servicing",
+    "amount": 75.00,
+    "expense_date": "2026-06-10",
+    "month": "2026-06",
+    "recorded_at": "2026-06-10"
+  },
+  {
+    "expense_id": "EXP-004",
+    "category": "Supplies",
+    "description": "Thread, needles, and buttons",
+    "amount": 30.00,
+    "expense_date": "2026-06-15",
+    "month": "2026-06",
+    "recorded_at": "2026-06-15"
+  }
+]

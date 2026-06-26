@@ -1,0 +1,26 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "customer_name": "Alice Vance",
+    "dress_type": "Shirt",
+    "fabric_type": "Cotton",
+    "embroidery_level": "None",
+    "customization_level": "Basic",
+    "base_cost": 30.0,
+    "additional_charges": 0.0,
+    "total_cost": 30.0,
+    "created_at": "2026-06-25"
+  },
+  {
+    "invoice_id": "INV-002",
+    "customer_name": "Bob Smith",
+    "dress_type": "Suit",
+    "fabric_type": "Wool",
+    "embroidery_level": "Medium",
+    "customization_level": "Standard",
+    "base_cost": 150.0,
+    "additional_charges": 60.0,
+    "total_cost": 210.0,
+    "created_at": "2026-06-25"
+  }
+]
