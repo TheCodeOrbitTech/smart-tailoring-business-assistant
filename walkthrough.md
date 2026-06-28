@@ -103,8 +103,10 @@ python main.py
 streamlit run frontend/app.py
 ```
 
-### Premium UI Mockup:
-A visual mockup of the dashboard metrics and financial charts has been generated and saved under:
-`file:///C:/Users/DELL/.gemini/antigravity/brain/9ec5d214-4136-47d9-8898-91a981af834a/dashboard_mockup_1782447043071.png`
+### Premium UI Mockup & Screenshots:
+A set of high-fidelity, professional application screenshots has been generated to showcase the user experience of the Smart Tailoring Business Assistant. These are saved under the [assets/screenshots/](file:///c:/Users/DELL/OneDrive/Dokumen/smart%20tailoring%20business%20assistant/assets/screenshots) folder:
 
-Please make sure to copy this image to the `assets/` directory if you wish to check it in as a reference.
+1. **Dashboard** ([dashboard.png](file:///c:/Users/DELL/OneDrive/Dokumen/smart%20tailoring%20business%20assistant/assets/screenshots/dashboard.png)): Displays primary tailoring business KPIs, order status distribution (donut chart), monthly revenue overview (bar chart), recent orders table, and delivery reminder panel.
+2. **Order Management** ([order_management.png](file:///c:/Users/DELL/OneDrive/Dokumen/smart%20tailoring%20business%20assistant/assets/screenshots/order_management.png)): A modern Kanban-style board tracking orders across categories (Pending, In Progress, Ready for Delivery, Completed) with detailed order cards, priority tags, and sizing specs.
+3. **Profit Report** ([profit_report.png](file:///c:/Users/DELL/OneDrive/Dokumen/smart%20tailoring%20business%20assistant/assets/screenshots/profit_report.png)): Net profit analytics showing monthly revenue vs expense line charts, expense breakdown donut charts, top performing garment type ranking, and monthly profit summary margins.
+4. **Design Recommendation** ([design_recommendation.png](file:///c:/Users/DELL/OneDrive/Dokumen/smart%20tailoring%20business%20assistant/assets/screenshots/design_recommendation.png)): Shows active interaction with the AI Fashion Agent, conversational chat dialogue, AI pick confidence metrics, fabric selections, and client profile tuning parameters.

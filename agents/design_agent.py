@@ -145,7 +145,7 @@ class DesignAgent:
     """
 
     # Default Gemini model to use
-    DEFAULT_MODEL = "gemini-1.5-flash"
+    DEFAULT_MODEL = "gemini-2.5-flash"
 
     # System instruction that grounds the model in the tailoring domain
     SYSTEM_INSTRUCTION = (

@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "reminder_id": "REM-001",
+    "order_id": "ORD-004",
+    "customer_name": "sri",
+    "delivery_date": "2026-06-30",
+    "reminder_message": "Hello sri, this is a friendly reminder that your tailoring order for Gown (ID: ORD-004) is due on 2026-06-30. We are on track for delivery!",
+    "reminder_status": "Pending"
+  }
+]

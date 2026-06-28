@@ -13,7 +13,7 @@ from agents.cost_agent import CostAgent, CostValidationError, InvoiceNotFoundErr
 from frontend.app import check_auth, render_sidebar
 
 check_auth()
-render_sidebar()
+#render_sidebar()
 
 st.title("🧾 Cost Estimation & Invoices")
 

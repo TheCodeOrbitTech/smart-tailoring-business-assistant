@@ -17,7 +17,7 @@ from frontend.app import check_auth, render_sidebar
 logger = logging.getLogger("smart-tailoring-assistant.dashboard")
 
 check_auth()
-render_sidebar()
+#render_sidebar()
 
 st.title("📊 Business Dashboard")
 

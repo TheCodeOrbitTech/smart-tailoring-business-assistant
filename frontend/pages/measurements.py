@@ -13,7 +13,7 @@ from agents.measurement_agent import MeasurementAgent, MeasurementValidationErro
 from frontend.app import check_auth, render_sidebar
 
 check_auth()
-render_sidebar()
+#render_sidebar()
 
 st.title("📏 Customer Measurements")
 

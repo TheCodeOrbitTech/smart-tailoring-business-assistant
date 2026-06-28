@@ -15,7 +15,7 @@ from agents.order_agent import OrderAgent, OrderValidationError, OrderNotFoundEr
 from frontend.app import check_auth, render_sidebar
 
 check_auth()
-render_sidebar()
+#render_sidebar()
 
 st.title("📋 Order Management")
 

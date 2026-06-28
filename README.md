@@ -1,5 +1,7 @@
 # ✂️ Smart Tailoring Business Assistant
 
+![Smart Tailoring Business Assistant Banner](assets/project_banner.png)
+
 An advanced, multi-agent AI system designed to streamline operations, manage customer measurement profiling, calculate stitching costs, generate invoices, track financials, and provide AI-powered tailoring & design recommendations.
 
 ---
@@ -39,6 +41,11 @@ The application features a secure `AuthenticationManager` using **bcrypt** passw
 
 The following diagram illustrates the relationship between the dashboard, backend, multi-agent network, skills, and the JSON persistence layer:
 
+![System Architecture Diagram](assets/architecture_diagram.png)
+
+<details>
+<summary>📊 View Mermaid Source</summary>
+
 ```mermaid
 graph TD
     User([Shop Owner / Staff]) <--> Streamlit[Streamlit Web App]
@@ -77,11 +84,18 @@ graph TD
     end
 ```
 
+</details>
+
 ---
 
 ## 🤖 Agent Routing Workflow
 
 Natural language inputs processed in CLI or API mode are routed using the Google Gemini classifier inside the `CoordinatorAgent`:
+
+![Agent Routing Workflow Diagram](assets/workflow_diagram.png)
+
+<details>
+<summary>📊 View Sequence Diagram Source</summary>
 
 ```mermaid
 sequenceDiagram
@@ -103,13 +117,39 @@ sequenceDiagram
     end
 ```
 
+</details>
+
 ---
 
-## 📷 UI Mockup
+## 📷 Visual Assets
 
-To visualize the application dashboard layout, refer to the high-fidelity UI design artifact created for the project:
+### Project Banner
+![Project Banner](assets/project_banner.png)
 
-![SaaS Dashboard Mockup](file:///C:/Users/DELL/.gemini/antigravity/brain/9ec5d214-4136-47d9-8898-91a981af834a/dashboard_mockup_1782447043071.png)
+### System Architecture
+![Architecture Diagram](assets/architecture_diagram.png)
+
+### Agent Routing Workflow
+![Workflow Diagram](assets/workflow_diagram.png)
+
+### Application Screenshots
+Here are high-fidelity screenshots showcasing the Smart Tailoring Business Assistant interface:
+
+#### 1. Main Dashboard
+Displays total orders, active clients, monthly revenue overview, recent order listings, and delivery reminders.
+![Dashboard Screenshot](assets/screenshots/dashboard.png)
+
+#### 2. Order Management Board
+A Kanban-style project tracking board for pending, active, ready, and completed stitching orders.
+![Order Management Screenshot](assets/screenshots/order_management.png)
+
+#### 3. Profit & Financial Analytics (Admin)
+Detailed revenue vs expenses trendlines, cost structures, and monthly growth calculations.
+![Profit Report Screenshot](assets/screenshots/profit_report.png)
+
+#### 4. AI Design assistant
+AI conversational assistant for customized style parameters, fabric recommendations, and fit types.
+![Design Recommendation Screenshot](assets/screenshots/design_recommendation.png)
 
 ---
 

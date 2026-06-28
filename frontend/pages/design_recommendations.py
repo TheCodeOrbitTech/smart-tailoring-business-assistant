@@ -12,7 +12,7 @@ from agents.design_agent import DesignAgent, DesignContext, DesignAgentError
 from frontend.app import check_auth, render_sidebar
 
 check_auth()
-render_sidebar()
+#render_sidebar()
 
 st.title("💡 AI Design Recommendations")
 

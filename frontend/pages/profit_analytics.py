@@ -17,7 +17,7 @@ from agents.profit_agent import ProfitAgent, ProfitValidationError, Expense
 from frontend.app import check_auth, render_sidebar
 
 check_auth()
-render_sidebar()
+#render_sidebar()
 
 st.title("📈 Financial & Profit Analytics")
 

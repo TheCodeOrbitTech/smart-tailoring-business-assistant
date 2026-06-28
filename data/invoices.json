@@ -22,5 +22,17 @@
     "additional_charges": 60.0,
     "total_cost": 210.0,
     "created_at": "2026-06-25"
+  },
+  {
+    "invoice_id": "INV-003",
+    "customer_name": "sri",
+    "dress_type": "Gown",
+    "fabric_type": "Silk",
+    "embroidery_level": "Heavy",
+    "customization_level": "Premium",
+    "base_cost": 100.0,
+    "additional_charges": 125.0,
+    "total_cost": 225.0,
+    "created_at": "2026-06-27"
   }
 ]

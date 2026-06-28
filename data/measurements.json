@@ -20,5 +20,16 @@
     "sleeve_length": 25.0,
     "neck_size": 16.0,
     "notes": "Needs extra length in sleeve"
+  },
+  {
+    "customer_name": "sri",
+    "phone_number": "9122222222",
+    "bust": 28.0,
+    "waist": 26.0,
+    "hip": 38.0,
+    "shoulder": 12.0,
+    "sleeve_length": 15.0,
+    "neck_size": 4.0,
+    "notes": ""
   }
 ]
