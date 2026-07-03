@@ -3,7 +3,7 @@
     "expense_id": "EXP-001",
     "category": "Fabric",
     "description": "Wholesale cotton fabric purchase",
-    "amount": 120.00,
+    "amount": 120.0,
     "expense_date": "2026-06-01",
     "month": "2026-06",
     "recorded_at": "2026-06-01"
@@ -12,7 +12,7 @@
     "expense_id": "EXP-002",
     "category": "Utilities",
     "description": "Workshop electricity bill",
-    "amount": 45.00,
+    "amount": 45.0,
     "expense_date": "2026-06-05",
     "month": "2026-06",
     "recorded_at": "2026-06-05"
@@ -21,7 +21,7 @@
     "expense_id": "EXP-003",
     "category": "Equipment",
     "description": "Sewing machine servicing",
-    "amount": 75.00,
+    "amount": 75.0,
     "expense_date": "2026-06-10",
     "month": "2026-06",
     "recorded_at": "2026-06-10"
@@ -30,9 +30,27 @@
     "expense_id": "EXP-004",
     "category": "Supplies",
     "description": "Thread, needles, and buttons",
-    "amount": 30.00,
+    "amount": 30.0,
     "expense_date": "2026-06-15",
     "month": "2026-06",
     "recorded_at": "2026-06-15"
+  },
+  {
+    "expense_id": "EXP-005",
+    "category": "Thread & Notions",
+    "description": "cotton threads",
+    "amount": 100.0,
+    "expense_date": "2026-06-30",
+    "month": "2026-06",
+    "recorded_at": "2026-06-30"
+  },
+  {
+    "expense_id": "EXP-006",
+    "category": "Rent",
+    "description": "shop rent",
+    "amount": 3000.0,
+    "expense_date": "2026-06-30",
+    "month": "2026-06",
+    "recorded_at": "2026-06-30"
   }
 ]

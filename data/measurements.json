@@ -31,5 +31,38 @@
     "sleeve_length": 15.0,
     "neck_size": 4.0,
     "notes": ""
+  },
+  {
+    "customer_name": "lakshmi",
+    "phone_number": "0000000000",
+    "bust": 34.0,
+    "waist": 30.0,
+    "hip": 39.0,
+    "shoulder": 13.0,
+    "sleeve_length": 10.0,
+    "neck_size": 5.0,
+    "notes": ""
+  },
+  {
+    "customer_name": "vani",
+    "phone_number": "1111111111",
+    "bust": 32.0,
+    "waist": 28.0,
+    "hip": 38.0,
+    "shoulder": 12.0,
+    "sleeve_length": 6.0,
+    "neck_size": 5.0,
+    "notes": ""
+  },
+  {
+    "customer_name": "raju",
+    "phone_number": "2222222222",
+    "bust": 30.0,
+    "waist": 32.0,
+    "hip": 40.0,
+    "shoulder": 14.0,
+    "sleeve_length": 22.0,
+    "neck_size": 1.0,
+    "notes": ""
   }
 ]

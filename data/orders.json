@@ -38,5 +38,35 @@
     "delivery_date": "2026-06-30",
     "order_status": "In Progress",
     "estimated_cost": 500.0
+  },
+  {
+    "order_id": "ORD-005",
+    "customer_name": "lakshmi",
+    "phone_number": "0000000000",
+    "dress_type": "Kurta",
+    "order_date": "2026-06-28",
+    "delivery_date": "2026-07-04",
+    "order_status": "In Progress",
+    "estimated_cost": 400.0
+  },
+  {
+    "order_id": "ORD-006",
+    "customer_name": "vani",
+    "phone_number": "1111111111",
+    "dress_type": "Kurta",
+    "order_date": "2026-06-30",
+    "delivery_date": "2026-06-30",
+    "order_status": "Pending",
+    "estimated_cost": 600.0
+  },
+  {
+    "order_id": "ORD-007",
+    "customer_name": "raju",
+    "phone_number": "2222222222",
+    "dress_type": "Shirt",
+    "order_date": "2026-06-30",
+    "delivery_date": "2026-07-01",
+    "order_status": "Pending",
+    "estimated_cost": 350.0
   }
 ]

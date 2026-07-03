@@ -5,6 +5,22 @@
     "customer_name": "sri",
     "delivery_date": "2026-06-30",
     "reminder_message": "Hello sri, this is a friendly reminder that your tailoring order for Gown (ID: ORD-004) is due on 2026-06-30. We are on track for delivery!",
+    "reminder_status": "Sent"
+  },
+  {
+    "reminder_id": "REM-002",
+    "order_id": "ORD-006",
+    "customer_name": "vani",
+    "delivery_date": "2026-06-30",
+    "reminder_message": "Hello vani, this is a friendly reminder that your tailoring order for Kurta (ID: ORD-006) is due on 2026-06-30. We are on track for delivery!",
+    "reminder_status": "Pending"
+  },
+  {
+    "reminder_id": "REM-003",
+    "order_id": "ORD-007",
+    "customer_name": "raju",
+    "delivery_date": "2026-07-01",
+    "reminder_message": "Hello raju, this is a friendly reminder that your tailoring order for Shirt (ID: ORD-007) is due on 2026-07-01. We are on track for delivery!",
     "reminder_status": "Pending"
   }
 ]
