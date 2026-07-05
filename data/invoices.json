@@ -70,5 +70,41 @@
     "additional_charges": 30.0,
     "total_cost": 60.0,
     "created_at": "2026-06-30"
+  },
+  {
+    "invoice_id": "INV-007",
+    "customer_name": "teja",
+    "dress_type": "Shirt",
+    "fabric_type": "Silk",
+    "embroidery_level": "Heavy",
+    "customization_level": "Premium",
+    "base_cost": 30.0,
+    "additional_charges": 125.0,
+    "total_cost": 155.0,
+    "created_at": "2026-07-03"
+  },
+  {
+    "invoice_id": "INV-008",
+    "customer_name": "latha",
+    "dress_type": "Kurta",
+    "fabric_type": "Cotton",
+    "embroidery_level": "Medium",
+    "customization_level": "Basic",
+    "base_cost": 40.0,
+    "additional_charges": 35.0,
+    "total_cost": 75.0,
+    "created_at": "2026-07-05"
+  },
+  {
+    "invoice_id": "INV-009",
+    "customer_name": "pavani",
+    "dress_type": "Kurta",
+    "fabric_type": "Cotton",
+    "embroidery_level": "Heavy",
+    "customization_level": "Standard",
+    "base_cost": 40.0,
+    "additional_charges": 85.0,
+    "total_cost": 125.0,
+    "created_at": "2026-07-05"
   }
 ]

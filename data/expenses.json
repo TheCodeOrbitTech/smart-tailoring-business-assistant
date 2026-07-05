@@ -52,5 +52,32 @@
     "expense_date": "2026-06-30",
     "month": "2026-06",
     "recorded_at": "2026-06-30"
+  },
+  {
+    "expense_id": "EXP-007",
+    "category": "Supplies",
+    "description": "threads",
+    "amount": 100.0,
+    "expense_date": "2026-07-05",
+    "month": "2026-07",
+    "recorded_at": "2026-07-05"
+  },
+  {
+    "expense_id": "EXP-008",
+    "category": "Supplies",
+    "description": "threads",
+    "amount": 150.0,
+    "expense_date": "2026-07-05",
+    "month": "2026-07",
+    "recorded_at": "2026-07-05"
+  },
+  {
+    "expense_id": "EXP-009",
+    "category": "Rent",
+    "description": "shop rent",
+    "amount": 2000.0,
+    "expense_date": "2026-07-05",
+    "month": "2026-07",
+    "recorded_at": "2026-07-05"
   }
 ]

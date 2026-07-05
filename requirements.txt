@@ -21,6 +21,7 @@ bcrypt>=4.0.0
 # Frontend & Data
 streamlit>=1.32.0
 pandas>=2.2.0
+altair>=5.0.0
 
 # Development & Testing
 pytest>=8.1.1

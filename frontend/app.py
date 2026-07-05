@@ -2,9 +2,10 @@
 Smart Tailoring Business Assistant — Streamlit Application Entry Point.
 
 This module is the root app loaded by `streamlit run frontend/app.py`.
-It also exports `check_auth()` and `render_sidebar()` so that Streamlit
-page modules (frontend/pages/*.py) can import and call them at the top
-of each page to enforce authentication and consistent navigation.
+It also exports `check_auth()`, `render_sidebar()`, and `load_global_css()`
+so that Streamlit page modules (frontend/pages/*.py) can import and call
+them at the top of each page to enforce authentication, consistent navigation,
+and global CSS styling.
 
 Usage:
     streamlit run frontend/app.py
@@ -45,34 +46,35 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Global CSS styling
+# Global CSS loader — reads style.css and injects it
 # ---------------------------------------------------------------------------
-st.markdown(
+
+def load_global_css() -> None:
     """
-    <style>
-    .metric-card {
-        background-color: #f8f9fa;
-        border: 1px solid #dee2e6;
-        border-radius: 10px;
-        padding: 20px;
-        text-align: center;
-        box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
-    }
-    .metric-card h3 {
-        margin: 0;
-        color: #6c757d;
-        font-size: 16px;
-    }
-    .metric-card p {
-        margin: 10px 0 0 0;
-        color: #212529;
-        font-size: 28px;
-        font-weight: bold;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+    Loads the global CSS from frontend/style.css and injects it into the page.
+    Safe to call multiple times — Streamlit deduplicates injected HTML.
+    """
+    css_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css")
+    if os.path.exists(css_path):
+        with open(css_path, "r", encoding="utf-8") as f:
+            css_content = f.read()
+        st.markdown(f"<style>{css_content}</style>", unsafe_allow_html=True)
+    else:
+        # Fallback minimal dark theme so the app never looks broken
+        st.markdown(
+            """
+            <style>
+            .stApp { background-color: #0E1117 !important; color: #F1F5F9 !important; }
+            section[data-testid="stSidebar"] { background-color: #111827 !important; }
+            h1,h2,h3,h4,h5,h6 { color: #F1F5F9 !important; }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+# Inject CSS immediately on load
+load_global_css()
 
 # ---------------------------------------------------------------------------
 # Session state initialisation
@@ -97,69 +99,151 @@ def check_auth() -> None:
     """
     Enforce authentication gate.
 
-    If the user is not logged in, renders the login form and halts page
-    execution with ``st.stop()``.  Pages should call this at the top of
+    If the user is not logged in, renders a premium styled login form and halts
+    page execution with ``st.stop()``.  Pages should call this at the top of
     their script before rendering any content.
     """
+    # Always ensure CSS is injected first
+    load_global_css()
+
     if not st.session_state.logged_in:
-        st.subheader("✂️ Smart Tailoring Business Assistant — Login")
-        st.markdown("Please log in to access the dashboard.")
+        # ── Premium login layout ──────────────────────────────────────────
+        st.markdown(
+            """
+            <div style="
+                max-width: 420px;
+                margin: 3rem auto 0 auto;
+                padding: 2.5rem 2rem;
+                background: linear-gradient(135deg, #1E293B 0%, #162032 100%);
+                border: 1px solid rgba(255,255,255,0.07);
+                border-radius: 18px;
+                box-shadow: 0 4px 40px rgba(0,0,0,0.4);
+                text-align: center;
+            ">
+                <div style="font-size:3rem;margin-bottom:0.5rem;">✂️</div>
+                <div style="font-size:1.4rem;font-weight:800;color:#F1F5F9;margin-bottom:0.3rem;
+                            font-family:'Inter',sans-serif;letter-spacing:-0.02em;">
+                    Smart Tailoring
+                </div>
+                <div style="font-size:0.85rem;color:#94A3B8;margin-bottom:0.25rem;
+                            font-family:'Inter',sans-serif;">
+                    Business Assistant
+                </div>
+                <div style="width:48px;height:2px;background:linear-gradient(90deg,#0EA5E9,transparent);
+                            margin:0.75rem auto 1.5rem auto;border-radius:9999px;"></div>
+                <div style="font-size:0.88rem;color:#64748B;margin-bottom:1.5rem;
+                            font-family:'Inter',sans-serif;">
+                    Sign in to your dashboard
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-        with st.form("login_form"):
-            username = st.text_input("Username", placeholder="e.g. admin")
-            password = st.text_input("Password", type="password")
-            submitted = st.form_submit_button("Login")
+        # Centre the login form with columns
+        _, col, _ = st.columns([1, 2, 1])
+        with col:
+            with st.form("login_form", clear_on_submit=False):
+                username = st.text_input("Username", placeholder="e.g. admin")
+                password = st.text_input("Password", type="password", placeholder="••••••••")
+                submitted = st.form_submit_button("Sign In →", use_container_width=True)
 
-            if submitted:
-                if not username or not password:
-                    st.error("Username and password are required.")
-                else:
-                    try:
-                        if st.session_state.auth_manager.authenticate_user(username, password):
-                            curr = st.session_state.auth_manager.get_current_user()
-                            st.session_state.logged_in = True
-                            st.session_state.username = curr["username"]
-                            st.session_state.role = curr["role"]
-                            logger.info(
-                                "User '%s' (%s) logged in successfully.",
-                                curr["username"],
-                                curr["role"],
-                            )
-                            st.success(
-                                f"Welcome, **{curr['username']}** ({curr['role']})! Redirecting…"
-                            )
-                            st.rerun()
-                    except Exception as exc:
-                        logger.warning("Login failed for user '%s': %s", username, exc)
-                        st.error(f"Login failed: {exc}")
+                if submitted:
+                    if not username or not password:
+                        st.error("Username and password are required.")
+                    else:
+                        try:
+                            if st.session_state.auth_manager.authenticate_user(username, password):
+                                curr = st.session_state.auth_manager.get_current_user()
+                                st.session_state.logged_in = True
+                                st.session_state.username = curr["username"]
+                                st.session_state.role = curr["role"]
+                                logger.info(
+                                    "User '%s' (%s) logged in successfully.",
+                                    curr["username"],
+                                    curr["role"],
+                                )
+                                st.success(
+                                    f"Welcome back, **{curr['username']}**! Redirecting…"
+                                )
+                                st.rerun()
+                        except Exception as exc:
+                            logger.warning("Login failed for user '%s': %s", username, exc)
+                            st.error(f"Login failed: {exc}")
+
+            # Hint for default credentials
+            st.markdown(
+                """
+                <div style="text-align:center;font-size:0.78rem;color:#475569;
+                            margin-top:0.75rem;font-family:'Inter',sans-serif;">
+                    Default credentials — admin / admin123 &nbsp;·&nbsp; staff / staff123
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
         st.stop()
 
 
 def render_sidebar() -> None:
     """
-    Render the sidebar navigation and logout button.
+    Render the premium sidebar navigation and logout button.
 
     Pages should call this after ``check_auth()`` to ensure consistent
     navigation across all pages.
     """
-    st.sidebar.title("✂️ Smart Tailoring")
-    st.sidebar.write(
-        f"👤 **{st.session_state.username}** — *{st.session_state.role}*"
-    )
+    with st.sidebar:
+        # Brand block
+        st.markdown(
+            """
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon">✂️</span>
+                <div>
+                    <div class="sidebar-brand-name">Smart Tailoring</div>
+                    <div class="sidebar-brand-tagline">Business Assistant</div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-    if st.sidebar.button("🚪 Logout", key="sidebar_logout"):
-        st.session_state.auth_manager.logout_user()
-        st.session_state.logged_in = False
-        st.session_state.username = None
-        st.session_state.role = None
-        logger.info("User logged out.")
-        st.rerun()
+        # User info block
+        username = st.session_state.get("username", "User")
+        role = st.session_state.get("role", "Staff")
+        avatar_letter = username[0].upper() if username else "U"
 
-    st.sidebar.divider()
-    st.sidebar.subheader("Navigation")
-    st.sidebar.caption(
-        "Use the pages listed above to manage your tailoring business."
-    )
+        st.markdown(
+            f"""
+            <div class="sidebar-user-block">
+                <div class="sidebar-user-avatar">{avatar_letter}</div>
+                <div>
+                    <div class="sidebar-user-name">{username}</div>
+                    <div class="sidebar-user-role">{role}</div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        # Navigation hint
+        st.markdown(
+            "<div style='font-size:0.72rem;color:#475569;font-weight:600;"
+            "text-transform:uppercase;letter-spacing:0.08em;margin:0.75rem 0 0.4rem 0;"
+            "font-family:Inter,sans-serif;'>Navigation</div>",
+            unsafe_allow_html=True,
+        )
+        st.caption("Use the pages listed above to manage your tailoring business.")
+
+        st.divider()
+
+        # Logout button
+        if st.button("🚪  Sign Out", key="sidebar_logout", use_container_width=True):
+            st.session_state.auth_manager.logout_user()
+            st.session_state.logged_in = False
+            st.session_state.username = None
+            st.session_state.role = None
+            logger.info("User logged out.")
+            st.rerun()
 
 
 # ---------------------------------------------------------------------------
@@ -167,33 +251,53 @@ def render_sidebar() -> None:
 # ---------------------------------------------------------------------------
 
 # Always enforce auth and render sidebar for the root page too.
-check_auth()
-render_sidebar()
+if __name__ == "__main__":
+    check_auth()
+    render_sidebar()
 
-st.title("✂️ Smart Tailoring Business Assistant")
-st.markdown(
-    """
-    Welcome to the **Smart Tailoring Business Assistant** — your AI-powered
-    management hub for a modern tailoring business.
+    # ── Page Header ──────────────────────────────────────────────────────────────
+    st.markdown(
+        """
+        <div class="page-title">✂️ Smart Tailoring Business Assistant</div>
+        <div class="page-subtitle">Your AI-powered management hub for a modern tailoring business</div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    ### 📋 Available Modules
+    st.divider()
 
-    | Module | Description |
-    |--------|-------------|
-    | 📊 **Dashboard** | Live business overview with KPIs and charts |
-    | 📋 **Orders** | Create, view, update, and cancel tailoring orders |
-    | 📏 **Measurements** | Record and look up customer body measurements |
-    | 🧾 **Invoices** | Estimate costs and generate detailed invoices |
-    | 💡 **Design Recommendations** | AI-powered fashion & fabric suggestions |
-    | 📈 **Profit Analytics** | Expense tracking and monthly profit reports *(Admin only)* |
-    | 🔔 **Reminders** | Delivery reminders and overdue order alerts |
+    # ── Module Grid ──────────────────────────────────────────────────────────────
+    col1, col2, col3 = st.columns(3)
 
-    > **Tip:** Use the sidebar to navigate between pages.
-    """
-)
+    modules = [
+        ("📊", "Dashboard",              "Live business overview with KPIs and charts"),
+        ("📋", "Orders",                 "Create, view, update, and cancel tailoring orders"),
+        ("📏", "Measurements",           "Record and look up customer body measurements"),
+        ("🧾", "Invoices",               "Estimate costs and generate detailed invoices"),
+        ("💡", "Design Recommendations", "AI-powered fashion & fabric suggestions"),
+        ("📈", "Profit Analytics",       "Expense tracking and monthly profit reports (Admin)"),
+        ("🔔", "Reminders",              "Delivery reminders and overdue order alerts"),
+    ]
 
-st.info(
-    "💡 This application uses Google Gemini AI for design recommendations. "
-    "Ensure `GEMINI_API_KEY` is set in your `.env` file to enable AI features.",
-    icon="ℹ️",
-)
+    for i, (icon, name, desc) in enumerate(modules):
+        col = [col1, col2, col3][i % 3]
+        with col:
+            st.markdown(
+                f"""
+                <div class="info-card" style="margin-bottom:1rem;">
+                    <div style="font-size:1.5rem;margin-bottom:0.4rem;">{icon}</div>
+                    <div class="info-card-title">{name}</div>
+                    <div class="info-card-sub">{desc}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    st.divider()
+
+    st.info(
+        "💡 This application uses Google Gemini AI for design recommendations. "
+        "Ensure `GEMINI_API_KEY` is set in your `.env` file to enable AI features.",
+        icon="ℹ️",
+    )
+

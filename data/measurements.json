@@ -64,5 +64,27 @@
     "sleeve_length": 22.0,
     "neck_size": 1.0,
     "notes": ""
+  },
+  {
+    "customer_name": "latha",
+    "phone_number": "3333333333",
+    "bust": 32.0,
+    "waist": 28.0,
+    "hip": 39.0,
+    "shoulder": 14.0,
+    "sleeve_length": 10.0,
+    "neck_size": 6.0,
+    "notes": ""
+  },
+  {
+    "customer_name": "pavani",
+    "phone_number": "4444444444",
+    "bust": 32.0,
+    "waist": 28.0,
+    "hip": 39.0,
+    "shoulder": 13.0,
+    "sleeve_length": 10.0,
+    "neck_size": 6.0,
+    "notes": "stitch ballon hands"
   }
 ]

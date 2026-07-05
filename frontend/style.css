@@ -1,342 +1,961 @@
-/* Core Styling Variables & Design System */
+/* ============================================================
+   Smart Tailoring Business Assistant — Global Design System
+   Dark SaaS Dashboard Theme
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   1. Google Fonts Import
+   ----------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* -----------------------------------------------------------
+   2. Design Tokens
+   ----------------------------------------------------------- */
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121e;
-    --accent: #d4af37; /* Tailoring Gold */
-    --accent-glow: rgba(212, 175, 55, 0.15);
-    --text-main: #f3f3f6;
-    --text-muted: #a0a0b0;
-    --border-color: rgba(255, 255, 255, 0.08);
-    --glass-bg: rgba(18, 18, 30, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.05);
-    --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    --font-heading: 'Playfair Display', Georgia, serif;
-    --font-sans: 'Outfit', sans-serif;
+    /* Background Palette */
+    --bg-app:          #0E1117;
+    --bg-sidebar:      #111827;
+    --bg-card:         #1E293B;
+    --bg-card-hover:   #243044;
+    --bg-input:        #1E293B;
+    --bg-tab-active:   #1E293B;
+    --bg-table-header: #111827;
+    --bg-table-row:    #161e2e;
+    --bg-table-alt:    #1a2335;
+
+    /* Accent & Status Colors */
+    --accent:          #0EA5E9;
+    --accent-hover:    #0284C7;
+    --accent-glow:     rgba(14, 165, 233, 0.20);
+    --accent-muted:    rgba(14, 165, 233, 0.12);
+
+    --success:         #10B981;
+    --success-bg:      rgba(16, 185, 129, 0.12);
+    --warning:         #F59E0B;
+    --warning-bg:      rgba(245, 158, 11, 0.12);
+    --error:           #EF4444;
+    --error-bg:        rgba(239, 68, 68, 0.12);
+    --info:            #8B5CF6;
+    --info-bg:         rgba(139, 92, 246, 0.12);
+
+    /* Trend Colors */
+    --trend-up:        #10B981;
+    --trend-down:      #EF4444;
+    --trend-neutral:   #94A3B8;
+
+    /* Text Palette */
+    --text-primary:    #F1F5F9;
+    --text-secondary:  #94A3B8;
+    --text-muted:      #64748B;
+    --text-accent:     #0EA5E9;
+    --text-white:      #FFFFFF;
+
+    /* Borders */
+    --border:          rgba(255, 255, 255, 0.07);
+    --border-accent:   rgba(14, 165, 233, 0.35);
+    --border-card:     rgba(255, 255, 255, 0.06);
+
+    /* Shadows */
+    --shadow-card:     0 4px 24px rgba(0, 0, 0, 0.35);
+    --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.50);
+    --shadow-glow:     0 0 20px rgba(14, 165, 233, 0.15);
+
+    /* Typography */
+    --font-primary:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono:       'JetBrains Mono', 'Fira Code', monospace;
+
+    /* Spacing */
+    --radius-sm:       6px;
+    --radius-md:       10px;
+    --radius-lg:       14px;
+    --radius-xl:       18px;
+    --radius-full:     9999px;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-med:  0.25s ease;
+    --transition-slow: 0.40s ease;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* -----------------------------------------------------------
+   3. Base Streamlit Application Overrides
+   ----------------------------------------------------------- */
+
+/* App background & font */
+.stApp {
+    background-color: var(--bg-app) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-primary) !important;
 }
 
-body {
-    background-color: var(--bg-primary);
-    color: var(--text-main);
-    font-family: var(--font-sans);
-    line-height: 1.6;
-    overflow-x: hidden;
-    min-height: 100vh;
+/* Hide Streamlit default header decoration */
+header[data-testid="stHeader"] {
+    background-color: transparent !important;
+    border-bottom: none !important;
 }
 
-/* Glassmorphism Background Gradients */
-.glass-bg {
-    position: fixed;
-    top: -10%;
-    left: -10%;
-    width: 120%;
-    height: 120%;
-    z-index: -1;
-    background: 
-        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(88, 55, 212, 0.08) 0%, transparent 40%);
-    filter: blur(80px);
+/* Toolbar */
+.stAppToolbar {
+    background-color: var(--bg-app) !important;
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
+/* Main content padding */
+.main .block-container {
+    padding-top: 2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 1400px !important;
 }
 
-/* Header & Navigation */
-header {
+/* -----------------------------------------------------------
+   4. Sidebar Overrides
+   ----------------------------------------------------------- */
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+section[data-testid="stSidebar"] > div {
+    background-color: var(--bg-sidebar) !important;
+    padding-top: 1.5rem !important;
+}
+
+/* Sidebar text */
+section[data-testid="stSidebar"] * {
+    color: var(--text-primary) !important;
+    font-family: var(--font-primary) !important;
+}
+
+section[data-testid="stSidebar"] .stMarkdown p {
+    color: var(--text-secondary) !important;
+    font-size: 0.85rem !important;
+}
+
+/* Sidebar nav page links (Streamlit multi-page) */
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a {
+    color: var(--text-secondary) !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    padding: 0.5rem 0.8rem !important;
+    border-radius: var(--radius-md) !important;
+    transition: all var(--transition-fast) !important;
+    text-decoration: none !important;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border-color);
+    gap: 0.5rem;
 }
 
-.logo {
-    font-family: var(--font-heading);
-    font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: 1px;
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover {
+    color: var(--text-primary) !important;
+    background-color: var(--accent-muted) !important;
 }
 
-.logo .luxury-font {
-    color: var(--accent);
+section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-selected="true"] {
+    color: var(--accent) !important;
+    background-color: var(--accent-muted) !important;
+    font-weight: 600 !important;
 }
 
-nav a {
-    color: var(--text-muted);
-    text-decoration: none;
-    margin-left: 2rem;
-    font-weight: 500;
-    transition: color 0.3s ease;
+/* Sidebar divider */
+section[data-testid="stSidebar"] hr {
+    border-color: var(--border) !important;
+    margin: 1rem 0 !important;
 }
 
-nav a:hover, nav a.active {
-    color: var(--accent);
+/* -----------------------------------------------------------
+   5. Typography
+   ----------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary) !important;
+    font-family: var(--font-primary) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
 }
 
-/* Hero Section */
-.hero {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    padding: 5rem 0;
+h1 { font-size: 1.85rem !important; line-height: 1.25 !important; }
+h2 { font-size: 1.45rem !important; line-height: 1.3 !important; }
+h3 { font-size: 1.20rem !important; line-height: 1.35 !important; }
+
+p, label, span, div {
+    color: var(--text-primary);
+    font-family: var(--font-primary) !important;
 }
 
-@media (max-width: 900px) {
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
-}
-
-.hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.badge {
-    background: rgba(214, 175, 55, 0.1);
-    color: var(--accent);
-    border: 1px solid rgba(214, 175, 55, 0.2);
-    padding: 0.4rem 1rem;
-    border-radius: 50px;
-    width: fit-content;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
-
-.hero-content h1 {
-    font-family: var(--font-heading);
-    font-size: 3.5rem;
-    line-height: 1.15;
-    font-weight: 600;
-}
-
-.gradient-text {
-    background: linear-gradient(135deg, var(--text-main) 30%, var(--accent) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.hero-content p {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-    max-width: 500px;
-}
-
-.actions {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.btn {
-    padding: 0.8rem 1.8rem;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: none;
-    font-size: 0.95rem;
-}
-
-.btn-primary {
-    background: var(--accent);
-    color: var(--bg-primary);
-}
-
-.btn-primary:hover {
-    background: #e6c24a;
-    box-shadow: 0 0 15px var(--accent-glow);
-    transform: translateY(-2px);
-}
-
-.btn-secondary {
-    background: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-}
-
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: var(--accent);
-}
-
-/* Chat/Agent Card Viewport */
-.hero-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 1.5rem;
-    box-shadow: var(--shadow-premium);
-    backdrop-filter: blur(12px);
-    display: flex;
-    flex-direction: column;
-    height: 400px;
-}
-
-.card-header {
+/* Page titles */
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
 }
 
-.indicator {
+.page-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* -----------------------------------------------------------
+   6. Metric Cards (Custom HTML Components)
+   ----------------------------------------------------------- */
+
+/* Card container wrapper */
+.metric-cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+@media (max-width: 1200px) {
+    .metric-cards-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .metric-cards-row { grid-template-columns: 1fr; }
+}
+
+/* The card itself */
+.metric-card {
+    background: linear-gradient(135deg, #1E293B 0%, #162032 100%);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-med),
+                box-shadow var(--transition-med),
+                border-color var(--transition-med);
+    cursor: default;
+    box-shadow: var(--shadow-card);
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-med);
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover), var(--shadow-glow);
+    border-color: var(--border-accent);
+}
+
+.metric-card:hover::before {
+    opacity: 1;
+}
+
+/* Card icon area */
+.metric-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+.metric-card-icon.blue  { background: rgba(14, 165, 233, 0.14); }
+.metric-card-icon.green { background: rgba(16, 185, 129, 0.14); }
+.metric-card-icon.purple{ background: rgba(139, 92, 246, 0.14); }
+.metric-card-icon.orange{ background: rgba(245, 158, 11, 0.14); }
+
+/* Card label */
+.metric-card-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+}
+
+/* Card value */
+.metric-card-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.6rem;
+}
+
+/* Trend indicator */
+.metric-card-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-full);
+}
+
+.metric-card-trend.up {
+    color: var(--trend-up);
+    background: var(--success-bg);
+}
+
+.metric-card-trend.down {
+    color: var(--trend-down);
+    background: var(--error-bg);
+}
+
+.metric-card-trend.neutral {
+    color: var(--trend-neutral);
+    background: rgba(148, 163, 184, 0.10);
+}
+
+/* Subtle background decoration */
+.metric-card-bg-decor {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    opacity: 0.04;
+    background: var(--accent);
+    pointer-events: none;
+}
+
+/* -----------------------------------------------------------
+   7. Section Headers / Dividers
+   ----------------------------------------------------------- */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-title .dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-}
-
-.indicator.green {
-    background-color: #2ec4b6;
-    box-shadow: 0 0 8px #2ec4b6;
-}
-
-.chat-viewport {
-    flex-grow: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding-right: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.message {
-    padding: 0.75rem 1rem;
-    border-radius: 8px;
-    max-width: 85%;
-    font-size: 0.9rem;
-}
-
-.message.system {
-    align-self: center;
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    border: 1px dashed var(--border-color);
-}
-
-.message.assistant {
-    align-self: flex-start;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-}
-
-.message.user {
-    align-self: flex-end;
     background: var(--accent);
-    color: var(--bg-primary);
+    box-shadow: 0 0 8px var(--accent);
+    flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------
+   8. Status Badge
+   ----------------------------------------------------------- */
+.status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.status-badge.pending     { background: var(--warning-bg); color: var(--warning); }
+.status-badge.in-progress { background: var(--info-bg);    color: var(--info);    }
+.status-badge.completed   { background: var(--success-bg); color: var(--success); }
+.status-badge.cancelled   { background: var(--error-bg);   color: var(--error);   }
+
+/* -----------------------------------------------------------
+   9. Custom Info / Upcoming Cards
+   ----------------------------------------------------------- */
+.info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.7rem;
+    transition: border-color var(--transition-fast);
+}
+
+.info-card:hover {
+    border-color: var(--border-accent);
+}
+
+.info-card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.info-card-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 0.15rem;
+}
+
+/* -----------------------------------------------------------
+   10. Streamlit Input / Widget Overrides
+   ----------------------------------------------------------- */
+
+/* Text inputs */
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stTextArea > div > div > textarea {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    font-family: var(--font-primary) !important;
+    font-size: 0.9rem !important;
+    transition: border-color var(--transition-fast) !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stNumberInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 2px var(--accent-glow) !important;
+    outline: none !important;
+}
+
+/* Selectbox */
+.stSelectbox > div > div {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    font-family: var(--font-primary) !important;
+}
+
+.stSelectbox > div > div > div {
+    color: var(--text-primary) !important;
+}
+
+/* Date input */
+.stDateInput > div > div > input {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+/* Labels */
+.stTextInput label,
+.stNumberInput label,
+.stTextArea label,
+.stSelectbox label,
+.stDateInput label,
+.stCheckbox label,
+.stRadio label {
+    color: var(--text-secondary) !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    font-family: var(--font-primary) !important;
+}
+
+/* -----------------------------------------------------------
+   11. Buttons
+   ----------------------------------------------------------- */
+.stButton > button {
+    background: linear-gradient(135deg, var(--accent) 0%, #0284C7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    font-family: var(--font-primary) !important;
+    padding: 0.5rem 1.25rem !important;
+    transition: all var(--transition-fast) !important;
+    letter-spacing: 0.01em !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35) !important;
+    opacity: 0.95 !important;
+}
+
+.stButton > button:active {
+    transform: translateY(0) !important;
+}
+
+/* Secondary/danger button */
+.stButton > button[kind="secondary"],
+.stButton > button[data-testid="baseButton-secondary"] {
+    background: transparent !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    background: var(--bg-card) !important;
+    border-color: var(--accent) !important;
+    color: var(--text-primary) !important;
+}
+
+/* -----------------------------------------------------------
+   12. Form Submit Buttons
+   ----------------------------------------------------------- */
+.stForm [data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, var(--accent) 0%, #0284C7 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: var(--radius-sm) !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+    padding: 0.6rem 1.5rem !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.stForm [data-testid="stFormSubmitButton"] > button:hover {
+    box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35) !important;
+    opacity: 0.92 !important;
+}
+
+/* -----------------------------------------------------------
+   13. Tabs
+   ----------------------------------------------------------- */
+.stTabs [data-baseweb="tab-list"] {
+    background-color: var(--bg-sidebar) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0.25rem !important;
+    gap: 0.25rem !important;
+    border: 1px solid var(--border) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background-color: transparent !important;
+    color: var(--text-secondary) !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    font-family: var(--font-primary) !important;
+    padding: 0.4rem 0.9rem !important;
+    transition: all var(--transition-fast) !important;
+    border: none !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: var(--bg-tab-active) !important;
+    color: var(--accent) !important;
+    font-weight: 600 !important;
+}
+
+.stTabs [data-baseweb="tab-panel"] {
+    padding-top: 1.25rem !important;
+}
+
+/* -----------------------------------------------------------
+   14. Dataframes / Tables
+   ----------------------------------------------------------- */
+[data-testid="stDataFrame"] {
+    border-radius: var(--radius-md) !important;
+    overflow: hidden !important;
+    border: 1px solid var(--border) !important;
+}
+
+[data-testid="stDataFrame"] table {
+    background-color: var(--bg-table-row) !important;
+}
+
+[data-testid="stDataFrame"] thead th {
+    background-color: var(--bg-table-header) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0.6rem 0.8rem !important;
+}
+
+[data-testid="stDataFrame"] tbody td {
+    color: var(--text-primary) !important;
+    font-size: 0.85rem !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0.5rem 0.8rem !important;
+}
+
+[data-testid="stDataFrame"] tbody tr:nth-child(even) td {
+    background-color: var(--bg-table-alt) !important;
+}
+
+/* -----------------------------------------------------------
+   15. Metrics (Streamlit built-in st.metric)
+   ----------------------------------------------------------- */
+[data-testid="stMetric"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-card) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 1rem 1.25rem !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
+    font-size: 1.7rem !important;
+    font-weight: 800 !important;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+}
+
+/* -----------------------------------------------------------
+   16. Alert / Info Boxes
+   ----------------------------------------------------------- */
+.stSuccess, [data-testid="stSuccess"] {
+    background-color: var(--success-bg) !important;
+    border-left: 3px solid var(--success) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+}
+
+.stError, [data-testid="stException"] {
+    background-color: var(--error-bg) !important;
+    border-left: 3px solid var(--error) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.stWarning, [data-testid="stWarning"] {
+    background-color: var(--warning-bg) !important;
+    border-left: 3px solid var(--warning) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.stInfo, [data-testid="stInfo"] {
+    background-color: var(--info-bg) !important;
+    border-left: 3px solid var(--info) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+/* -----------------------------------------------------------
+   17. Divider
+   ----------------------------------------------------------- */
+hr, [data-testid="stDivider"] {
+    border-color: var(--border) !important;
+    margin: 1.25rem 0 !important;
+}
+
+/* -----------------------------------------------------------
+   18. Spinner
+   ----------------------------------------------------------- */
+.stSpinner > div > div {
+    border-top-color: var(--accent) !important;
+}
+
+/* -----------------------------------------------------------
+   19. Login Page Styling
+   ----------------------------------------------------------- */
+.login-container {
+    max-width: 420px;
+    margin: 4rem auto;
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #1E293B 0%, #162032 100%);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.login-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+}
+
+.login-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* -----------------------------------------------------------
+   20. Chart Area
+   ----------------------------------------------------------- */
+.chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-card);
+}
+
+.chart-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* -----------------------------------------------------------
+   21. Recent Orders Table (Custom HTML)
+   ----------------------------------------------------------- */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.orders-table th {
+    background: var(--bg-table-header);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.65rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.orders-table td {
+    padding: 0.7rem 1rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.orders-table tr:last-child td {
+    border-bottom: none;
+}
+
+.orders-table tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* -----------------------------------------------------------
+   22. Dashboard Widget Cards (chart / table wrappers)
+   ----------------------------------------------------------- */
+.dash-card {
+    background: linear-gradient(135deg, #1E293B 0%, #162032 100%);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-card);
+    height: 100%;
+}
+
+.dash-card-header {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* -----------------------------------------------------------
+   23. Sidebar Branding Block
+   ----------------------------------------------------------- */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0 1rem 0;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.sidebar-brand-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+    line-height: 1.2;
+}
+
+.sidebar-brand-tagline {
+    font-size: 0.7rem;
+    color: var(--text-muted) !important;
+    font-weight: 400;
+}
+
+/* User info block in sidebar */
+.sidebar-user-block {
+    background: rgba(14, 165, 233, 0.07);
+    border: 1px solid rgba(14, 165, 233, 0.18);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.9rem;
+    margin: 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.sidebar-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #0284C7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.sidebar-user-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary) !important;
+    line-height: 1.2;
+}
+
+.sidebar-user-role {
+    font-size: 0.7rem;
+    color: var(--accent) !important;
     font-weight: 500;
 }
 
-.chat-input-box {
-    display: flex;
-    gap: 0.5rem;
-    border-top: 1px solid var(--border-color);
-    padding-top: 1rem;
+/* -----------------------------------------------------------
+   24. Responsive Layout Helpers
+   ----------------------------------------------------------- */
+@media (max-width: 768px) {
+    .main .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .metric-card-value {
+        font-size: 1.6rem;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+    }
 }
 
-.chat-input-box input {
-    flex-grow: 1;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    padding: 0.75rem;
-    color: var(--text-main);
-    font-family: var(--font-sans);
+/* -----------------------------------------------------------
+   25. Custom Scrollbar
+   ----------------------------------------------------------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(14, 165, 233, 0.45);
 }
 
-.chat-input-box input:focus {
-    outline: none;
-    border-color: var(--accent);
+/* -----------------------------------------------------------
+   26. Plotly / Altair Chart Theme Overrides
+   ----------------------------------------------------------- */
+.stPlotlyChart, .stVegaLiteChart {
+    border-radius: var(--radius-md) !important;
+    overflow: hidden !important;
 }
 
-.chat-input-box button {
-    background: var(--accent);
-    color: var(--bg-primary);
-    border: none;
-    border-radius: 6px;
-    padding: 0.75rem 1.2rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
+/* -----------------------------------------------------------
+   27. Expander
+   ----------------------------------------------------------- */
+.streamlit-expanderHeader {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
 }
 
-.chat-input-box button:hover {
-    background: #e6c24a;
+.streamlit-expanderContent {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-top: none !important;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm) !important;
 }
 
-/* Feature Grid */
-.grid-features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    padding: 4rem 0;
+/* -----------------------------------------------------------
+   28. st.table (non-dataframe tables)
+   ----------------------------------------------------------- */
+.stTable {
+    border-radius: var(--radius-md) !important;
+    overflow: hidden !important;
 }
 
-.grid-features .card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 2rem;
-    transition: all 0.3s ease;
+.stTable table {
+    background-color: var(--bg-card) !important;
+    border-collapse: collapse !important;
+    width: 100% !important;
 }
 
-.grid-features .card:hover {
-    border-color: var(--accent);
-    transform: translateY(-5px);
-    background: rgba(214, 175, 55, 0.02);
+.stTable thead th {
+    background-color: var(--bg-table-header) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    padding: 0.6rem 0.8rem !important;
+    border-bottom: 1px solid var(--border) !important;
 }
 
-.grid-features .card h3 {
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    margin-bottom: 0.8rem;
-    color: var(--accent);
+.stTable tbody td {
+    color: var(--text-primary) !important;
+    font-size: 0.85rem !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 0.5rem 0.8rem !important;
 }
 
-.grid-features .card p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
+/* -----------------------------------------------------------
+   29. Code blocks / JSON
+   ----------------------------------------------------------- */
+.stJson, code, pre {
+    background-color: var(--bg-sidebar) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.82rem !important;
 }
 
-footer {
-    text-align: center;
-    padding: 3rem 0;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    border-top: 1px solid var(--border-color);
-    margin-top: 2rem;
-}
-
-/* Custom Scrollbar for Chat */
-.chat-viewport::-webkit-scrollbar {
-    width: 6px;
-}
-.chat-viewport::-webkit-scrollbar-track {
-    background: transparent;
-}
-.chat-viewport::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-}
-.chat-viewport::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
+/* -----------------------------------------------------------
+   30. Checkbox & Radio
+   ----------------------------------------------------------- */
+.stCheckbox > label, .stRadio > label {
+    color: var(--text-primary) !important;
 }

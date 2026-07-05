@@ -68,5 +68,25 @@
     "delivery_date": "2026-07-01",
     "order_status": "Pending",
     "estimated_cost": 350.0
+  },
+  {
+    "order_id": "ORD-008",
+    "customer_name": "latha",
+    "phone_number": "3333333333",
+    "dress_type": "Gown",
+    "order_date": "2026-07-05",
+    "delivery_date": "2026-07-05",
+    "order_status": "Completed",
+    "estimated_cost": 900.0
+  },
+  {
+    "order_id": "ORD-009",
+    "customer_name": "pavani",
+    "phone_number": "4444444444",
+    "dress_type": "Kurta",
+    "order_date": "2026-07-05",
+    "delivery_date": "2026-07-22",
+    "order_status": "Pending",
+    "estimated_cost": 1200.0
   }
 ]
